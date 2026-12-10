@@ -54,7 +54,7 @@ metadata:
 | [intent.md](assets/intent.md) | Step1 で `docs/intent.md` を作るとき |
 | [domain.md](assets/domain.md) | Step1 で `docs/domain.md` を作るとき（量が多くなって `docs/domain/` に分けるときも） |
 | [ui-principles.md](assets/ui-principles.md) | Step4 で `docs/ui-principles.md` を作るとき |
-| [logic-spec.md](assets/logic-spec.md) | Step4 で `docs/logic-spec.md` を作るとき |
+| [logic-spec.md](assets/logic-spec.md) | Step4 で `docs/logic-spec.md` を作るとき（ルールが増えて `docs/logic-spec/` に分けるときも） |
 | [manual-tests.md](assets/manual-tests.md) | Step8 で `docs/manual-tests.md` を作るとき（E2Eツールを採用していない場合のみ） |
 | [decisions-index.md](assets/decisions-index.md) | 最初の ADR を書くときに `docs/decisions/README.md` を作るとき |
 
@@ -122,12 +122,15 @@ docs/
 ├── intent.md             # 永続: 目的・ユーザー・制約・非機能要件
 ├── domain.md             # 永続: ドメイン知識（用語集、業務の事実・背景）。多い場合は domain/ に分ける
 ├── ui-principles.md      # 永続: 修正指示から得たUI/UX思想、不採用案とその理由
-├── logic-spec.md         # 永続: ロジック仕様（ルールID、なぜ、対応するテスト）
+├── logic-spec.md         # 永続: ロジック仕様（ルールID、なぜ、対応するテスト）。多い場合は logic-spec/ に分ける
 ├── open-questions.md     # 永続: 未決事項、後で決める事項、気づいた改善案（解決したら消す）
 ├── manual-tests.md       # 永続: 手動で確認した手順と結果（E2Eツールを採用していない場合のみ）
 ├── domain/               # （分けた場合のみ。domain.md の代わり）
 │   ├── README.md         #   用語集と各ファイルの一覧
 │   └── <業務領域>.md      #   業務領域ごとの業務の事実・背景
+├── logic-spec/           # （分けた場合のみ。logic-spec.md の代わり）
+│   ├── README.md         #   各ファイルの一覧
+│   └── <機能領域>.md      #   機能領域ごとのルール
 ├── decisions/            # 永続: 技術的な判断の ADR
 │   ├── README.md         #   ADR の索引（frontmatter から作る一覧表）
 │   └── <id>-<slug>.md    #   1ファイル = 1つの決定（id は作成日時 YYYYMMDD-HHMM）
@@ -170,6 +173,18 @@ docs/
 4. 追記して目安を超えたら、その時点で `docs/domain/` に分ける。分けても D-NNN の ID は変えず（`logic-spec.md` からの参照を切らない）、ほかのドキュメントにある `docs/domain.md` へのリンクを直す。
 5. このスキルの手順で `docs/domain.md` と書いた箇所は、分けた場合は `docs/domain/` の該当ファイルと読み替える。
 
+### ロジック仕様の置き場所
+
+ロジック仕様は `docs/logic-spec.md` 1ファイルに書く。ルールが増えて目安（300行を超える、または独立した機能領域が複数ある）を超えたら、その時点で `docs/logic-spec/` に分ける。ドメイン知識と同じく、作業に関係するルールだけを読めるようにするためである。
+
+ルール:
+
+1. `docs/logic-spec/README.md` に各ファイルの一覧（ファイル、扱う機能領域、読む場面）を置き、機能領域ごとにファイルを作る。`docs/logic-spec.md` は残さない。
+2. 各ファイルは [assets/logic-spec.md](assets/logic-spec.md) と同じ形（「UI由来ルール（未確定）」と「確定ルール」）にする。
+3. 分けても R-NNN の ID は変えない（テスト名、`manual-tests.md`、`progress.md` からの参照を切らない）。新しいルールには、ファイルごとではなくプロジェクト全体で続きの番号を振る。ID からルールを探すときは `rg "### R-012" docs/logic-spec/` を使う。
+4. 分けている場合は、`README.md` の一覧を見て、作業に関係するファイルだけを読む。ただし、全ルールを対象にする手順（Step7 のテスト計画、Step8 のテスト名の記入とチェックリスト）では、すべてのファイルを対象にする。
+5. 分けたら、ほかのドキュメントにある `docs/logic-spec.md` へのリンクを直す。このスキルの手順で `logic-spec.md` と書いた箇所は、分けた場合は `docs/logic-spec/` の該当ファイルと読み替える。
+
 ### 未決事項と未着手の作業
 
 `docs/open-questions.md` には、まだ決まっていないことだけを置く。決まったものを残すと、未決事項が溜まり続けて見直されなくなるためである。
@@ -210,7 +225,7 @@ Q-NNN の ID は `open-questions.md` の中だけで使う。項目は決まっ�
 | 上の基準を満たさない小さな技術判断 | ドキュメントに残さず、コミットメッセージかPRの説明に書く |
 | UI/UXの思想、デザインの不採用案 | `docs/ui-principles.md` |
 | 用語、業務の事実・背景（アプリの外で決まっていること） | `docs/domain.md`（多い場合は `docs/domain/`） |
-| ロジックのルールとその理由（このアプリで決めたこと） | `docs/logic-spec.md` |
+| ロジックのルールとその理由（このアプリで決めたこと） | `docs/logic-spec.md`（多い場合は `docs/logic-spec/`） |
 | まだ決めていないこと | `docs/open-questions.md`（決まったら消す） |
 | 決まったが、まだコードに反映していないこと | `docs/progress.md` の「未着手の作業」 |
 
